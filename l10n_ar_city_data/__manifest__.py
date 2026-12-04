@@ -10,6 +10,7 @@ locality table and the CPA locality table with duplicates cross-checked out.
     """,
     'version': '19.0.1.0.0',
     'category': 'Localization/Argentina',
+    "author": "Calyx Servicios",
     'license': 'LGPL-3',
     'depends': ['base_address_extended'],
     'data': [
