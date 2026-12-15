@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sin user_ids: el filtro queda compartido con todos los usuarios.
+         _search_internal_group solo admite el operador 'in'. -->
+    <record id="ir_filter_aml_asset" model="ir.filters">
+        <field name="name">Activo</field>
+        <field name="model_id">account.move.line</field>
+        <field name="domain">[('account_id.internal_group', 'in', ['asset'])]</field>
+        <field name="user_ids" eval="[Command.clear()]"/>
+    </record>
+
+    <record id="ir_filter_aml_liability" model="ir.filters">
+        <field name="name">Pasivo</field>
+        <field name="model_id">account.move.line</field>
+        <field name="domain">[('account_id.internal_group', 'in', ['liability'])]</field>
+        <field name="user_ids" eval="[Command.clear()]"/>
+    </record>
+</odoo>
