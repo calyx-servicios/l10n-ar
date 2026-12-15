@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Habilita los filtros guardados de apuntes contables en el reporte
+         estándar. Se extiende el registro estándar en lugar de duplicarlo:
+         el asistente del asiento de ajuste lo busca por su xmlid. -->
+    <record id="account_reports.multicurrency_revaluation_report" model="account.report">
+        <field name="filter_aml_ir_filters" eval="True"/>
+    </record>
+</odoo>
