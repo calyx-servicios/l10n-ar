@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Odoo 17 da a portal permiso de lectura sobre mail.notification. La regla que lo limita a lo
+        propio (mail.ir_rule_mail_notifications_group_portal) se agregó en junio de 2025 y no existe
+        en las bases que no actualizaron mail desde entonces. Se replica con el mismo dominio:
+        las reglas de grupo se combinan con OR, así que si la de Odoo también existe no cambia nada.
+    -->
+    <record id="mail_notification_rule_portal_own" model="ir.rule">
+        <field name="name">mail.notification: portal: solo propias</field>
+        <field name="model_id" ref="mail.model_mail_notification"/>
+        <field name="groups" eval="[Command.link(ref('base.group_portal'))]"/>
+        <field name="domain_force">['|', ('res_partner_id', '=', user.partner_id.id), ('author_id', '=', user.partner_id.id)]</field>
+    </record>
+</odoo>
